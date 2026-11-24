@@ -16,7 +16,6 @@
   programs.fish.enable = true;
   programs.xwayland.enable = true;  
   programs.git.enable = true;
-#  programs.steam.enable = true;
   programs.gamemode.enable = true; 
   virtualisation.virtualbox.host.enable = true;
 
@@ -59,11 +58,10 @@
      typora
      cava
      pomodoro 
-     decibels
-     taskwarrior-tui
-     taskwarrior3    
-     cmatrix 
-     google-chrome    
+     decibels   
+     cmatrix     
+     cowsay  
+     obsidian    
 
      # = Essentials = 
      ghostty
@@ -94,21 +92,22 @@
      sbctl 
    
 
-     # = Gaming = 
- #    protonup-qt   
- #    protontricks    
+     # = Gaming =     
      gamemode                                                                                       
      (pkgs.vitetris.overrideAttrs (old: {
          hardeningDisable = (old.hardeningDisable or []) ++ [ "fortify" ];
-     }))
-     crawl
-     eden 
-     azahar 
+     })) 
+     azahar
+     eden
+     rmg 
+
      # = Theming = 
      awww
      fastfetch
      nwg-look
      noctalia-shell
+     (sddm-astronaut.override { embeddedTheme = "jake_the_dog"; })
+
   ];
 
   # Dsecribes default GTK apps for some apps (Vbox) to open   
@@ -144,7 +143,19 @@
       };
     };
   };
+
+  services.displayManager.sddm = {
+    enable = true;
+    wayland.enable = false;
+    theme = "sddm-astronaut-theme";
+    extraPackages = [ pkgs.kdePackages.qtmultimedia ];
+  };
 	
+ 
+  services.xserver.enable = true;
+  services.xserver.displayManager.setupCommands = ''
+    ${pkgs.xorg.xrandr}/bin/xrandr --output HDMI-A-1 --primary --auto --output eDP-1 --off
+  '';
 
   # === User ===
  

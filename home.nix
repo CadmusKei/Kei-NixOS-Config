@@ -59,8 +59,6 @@
 
   home.packages = [
     inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
-    inputs.antigravity.packages.${pkgs.stdenv.hostPlatform.system}.google-antigravity-cli
-    inputs.notion-desktop.packages.${pkgs.stdenv.hostPlatform.system}.default
     pkgs.quickshell
   ];
 }
